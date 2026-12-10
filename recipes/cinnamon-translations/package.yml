@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=/usr/share/ypkg/schema/schema.json
+name       : cinnamon-translations
+version    : 6.8.2
+release    : 10
+source     :
+    - https://github.com/linuxmint/cinnamon-translations/archive/refs/tags/6.8.2.tar.gz : 10e922c5181dd24846338d71f7c069e8a245a7be6c5b6c6bfa64607954021eed
+homepage   : https://translations.launchpad.net/linuxmint/
+license    : GPL-2.0-or-later
+component  : desktop.library
+summary    : Translation files for the Cinnamon desktop
+description: |
+    The package contains the translation files for all the Cinnamon packages.
+setup      : |
+    %patch -p1 -i $pkgfiles/0001-Add-install-prefix.patch
+install    : |
+    %make DESTDIR=$installdir
+    %install_license COPYING
