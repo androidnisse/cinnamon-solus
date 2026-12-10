@@ -1,0 +1,17 @@
+name: sync
+on:
+  schedule: [{cron: '0 * * * *'}]   # hourly
+  workflow_dispatch:                # manual button
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./sync.sh
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A recipes
+          git diff --cached --quiet || { git commit -m "Sync from fork"; git push; }
