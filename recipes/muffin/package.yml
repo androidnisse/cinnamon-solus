@@ -1,8 +1,8 @@
 name       : muffin
-version    : 6.8.6
-release    : 1
+version    : 6.8.9
+release    : 2
 source     :
-    - https://github.com/linuxmint/muffin/archive/refs/tags/6.8.6.tar.gz : ab3862cbb78925c978e1878a809c9a45dddde150a4adb3d378de359af8da6a26
+    - https://github.com/linuxmint/muffin/archive/refs/tags/6.8.9.tar.gz : eefc313bfbaf6df90d448ba15b74014e7491df1851d5cf0759271a7e3a4e99cd
 homepage   : https://github.com/linuxmint/muffin
 license    : GPL-2.0-or-later
 component  : desktop.library

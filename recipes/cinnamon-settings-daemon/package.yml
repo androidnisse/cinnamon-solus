@@ -1,8 +1,8 @@
 name       : cinnamon-settings-daemon
-version    : 6.8.2
-release    : 1
+version    : 6.8.5
+release    : 2
 source     :
-    - https://github.com/linuxmint/cinnamon-settings-daemon/archive/refs/tags/6.8.2.tar.gz : 530b783c06316a45a96dfe67a689c5c56330cfb6b13397b6f327180e31761055
+    - https://github.com/linuxmint/cinnamon-settings-daemon/archive/refs/tags/6.8.5.tar.gz : d6b766248ed10fdd9d5b362071226ea4c29ec9464dfdd22dac4c2cb61cc47638
 homepage   : https://github.com/linuxmint/cinnamon-settings-daemon
 license    :
     - GPL-2.0-or-later

@@ -1,8 +1,8 @@
 name       : cinnamon-session
-version    : 6.8.0
-release    : 1
+version    : 6.8.1
+release    : 2
 source     :
-    - https://github.com/linuxmint/cinnamon-session/archive/refs/tags/6.8.0.tar.gz : 51889bd9797e4ea7c46cff11fa62f8952185dccede4c5fc44add1b79e174dc84
+    - https://github.com/linuxmint/cinnamon-session/archive/refs/tags/6.8.1.tar.gz : 4f81a5222364e67951d94033426fb11e1604f8dac47026363722bd62d691ce29
 homepage   : https://github.com/linuxmint/cinnamon-session
 license    : GPL-2.0-or-later
 component  : desktop.library

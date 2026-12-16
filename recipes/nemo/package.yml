@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=/usr/share/ypkg/schema/schema.json
 name       : nemo
-version    : 6.8.6
-release    : 20
+version    : 6.8.7
+release    : 21
 source     :
-    - https://github.com/linuxmint/nemo/archive/refs/tags/6.8.6.tar.gz : 6ca11b828c9543376e955197d4183cb0ae8a31f8cc1cb5ca14ea6c83029992a7
+    - https://github.com/linuxmint/nemo/archive/refs/tags/6.8.7.tar.gz : da4eddc71f5e0cb747cb5da629cd0c850daf65694e006d916010eedf0f671669
 homepage   : https://github.com/linuxmint/nemo
 license    :
     - GPL-2.0-or-later

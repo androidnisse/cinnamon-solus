@@ -1,8 +1,8 @@
 name       : cinnamon
-version    : 6.8.6
-release    : 1
+version    : 6.8.7
+release    : 2
 source     :
-    - https://github.com/linuxmint/cinnamon/archive/refs/tags/6.8.6.tar.gz : 9d1dc9e391ee0ef0eae542484accbaf813f79de459232f2fd0cc91b590bfcbfd
+    - https://github.com/linuxmint/cinnamon/archive/refs/tags/6.8.7.tar.gz : a3de4a6e4d3fc053e202ce6aedada0a6eba9a377c675606dd3933752a07c2f8a
 homepage   : https://projects.linuxmint.com/cinnamon/
 license    : GPL-2.0-or-later
 component  : desktop

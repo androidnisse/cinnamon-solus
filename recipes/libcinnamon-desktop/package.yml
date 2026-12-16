@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=/usr/share/ypkg/schema/schema.json
 name       : libcinnamon-desktop
-version    : 6.8.3
-release    : 12
+version    : 6.8.4
+release    : 13
 source     :
-    - https://github.com/linuxmint/cinnamon-desktop/archive/refs/tags/6.8.3.tar.gz : 8dd243bdd3998fc619948078729ac811e5297a72944f4571fa40f6458dd2510f
+    - https://github.com/linuxmint/cinnamon-desktop/archive/refs/tags/6.8.4.tar.gz : 40d25570d322a6df710d22816b92d5fe133eb4b4b2c3ef89726e5fbe89fc9499
 homepage   : https://github.com/linuxmint/cinnamon-desktop
 license    : LGPL-2.0-or-later
 component  : desktop.library
