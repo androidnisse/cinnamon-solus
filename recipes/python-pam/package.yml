@@ -1,8 +1,9 @@
 name       : python-pam
-version    : 2.0.2
-release    : 1
+version    : 2.1.2
+release    : 2
 source     :
-    - https://files.pythonhosted.org/packages/source/p/python-pam/python-pam-2.0.2.tar.gz : 97235235ba9b82dbae8068d1099508455949b275f77273ca22fdbd8b1fb5d950
+    - https://files.pythonhosted.org/packages/05/68/d7907e966f33eea983f779e1dca99ac32e896c24b444d0227db86c7bb947/python_pam-2.1.2.tar.gz : 
+        a5661ab65f48fcfd6123711e7abb9745d013ca4c4263e653894630bbf25dfa0b
 homepage   : https://pypi.org/project/python-pam/
 license    : MIT
 component  : programming.python
@@ -12,6 +13,7 @@ description: |
 builddeps  :
     - python-build
     - python-installer
+    - python-poetry-core
     - python-setuptools
     - python-six
     - python-wheel
