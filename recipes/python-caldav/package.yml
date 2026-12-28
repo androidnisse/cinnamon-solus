@@ -16,6 +16,8 @@ builddeps  :
     - python-hatch-vcs
     - python-installer
     - python-setuptools
+rundeps    : 
+    - python-lxml
 build      : |
     %python3_setup
 install    : |

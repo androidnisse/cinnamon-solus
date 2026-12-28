@@ -17,6 +17,8 @@ builddeps  :
     - python-hatch-vcs
     - python-installer
     - python-setuptools
+rundeps    :
+    - python-dateutil
 build      : |
     %python3_setup
 install    : |
