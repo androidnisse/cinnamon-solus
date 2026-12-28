@@ -1,11 +1,13 @@
 #!/bin/bash
 # Build the Cinnamon desktop for Solus: fetch recipes, compare them, build packages.
-# Requires: git, fzf, go-task, diff, less, and a clone of the Solus packages
+# Requires: git, fzf, go-task, diff, less, rsync and a clone of the Solus packages
 # repository (default: ~/solus-packages) to copy Taskfile.yml and common/Tasks from.
 
 # ---------- Settings ----------
 
 BASE="${CINNAMON_BUILD_DIR:-$HOME/cinnamon-build}"
+REPO_OUT="$BASE/repo"
+PUBLISH_TARGET="user@SERVER_IP:/var/www/eopkg"	#replace with credentials for your server.
 GIT_URL="https://github.com/androidnisse/packages.git"
 GIT_BRANCH="cinnamon"
 REPO="$BASE/recipes-git"     # one-time clone, only updated on later downloads
@@ -429,6 +431,14 @@ build_all() {
   build_list "${NAMES[@]}"
 }
 
+publish() {
+  need_download || return 1
+  mkdir -p "$REPO_OUT"
+  cp -f "$NEW"/*.eopkg "$REPO_OUT/" || return 1
+  ( cd "$REPO_OUT" && rm -f eopkg-index.xml* && eopkg index --skip-signing . ) || return 1
+  rsync -av "$REPO_OUT"/ "$PUBLISH_TARGET"
+}
+
 # ---------- Menu ----------
 
 # Rebuilds the menu each time: build and compare entries only appear once a download exists.
@@ -443,13 +453,14 @@ make_menu() {
       "3  Build selected packages"
       "4  Build changed packages only"
       "5  Build all packages"
+      "6  Publish to server"
     )
   fi
 
-  MENU+=("6  Quit")
+  MENU+=("7  Quit")
 }
 
-for tool in fzf git go-task; do
+for tool in fzf git go-task eopkg rsync; do
   if ! command -v "$tool" >/dev/null; then
     error "$tool is not installed."
     exit 1
@@ -470,9 +481,9 @@ while true; do
 
   choice=$(printf '%s\n' "${MENU[@]}" | fzf --prompt="Cinnamon > " --header="$header" --reverse)
 
-  # Quit (entry 6 or Esc) without clearing the screen first
+  # Quit (entry 7 or Esc) without clearing the screen first
   case "$choice" in
-    ""|6*) exit 0 ;;
+    ""|7*) exit 0 ;;
   esac
 
   clear
@@ -483,6 +494,7 @@ while true; do
     3*) build_selected ;;
     4*) build_changed ;;
     5*) build_all ;;
+    6*) publish ;;
   esac
 
   # Cancelled with Esc: straight back to the menu, no pause
